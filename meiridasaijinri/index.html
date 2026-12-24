@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日大赛_今日大赛_寸止挑战赛</title>
+<meta name="description" content="每日大赛今日大赛寸止挑战赛官方站点，汇集每日赛题、今日赛况、寸止训练方法与参赛攻略，实时更新榜单与赛事资讯。">
+<meta name="keywords" content="每日大赛,今日大赛,寸止,寸止挑战,极限控制">
+<meta name="author" content="每日大赛品牌运营中心">
+<meta property="og:title" content="每日大赛_今日大赛_寸止挑战赛">
+<meta property="og:description" content="每日大赛今日大赛寸止挑战赛官方站点，每日赛题与今日赛况实时更新。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2f6b'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23ffc94a' font-family='sans-serif'%3E寸%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#16203a;
+  --ink-2:#3a4668;
+  --brand:#1b3c8c;
+  --brand-2:#2f5bd0;
+  --accent:#ffc94a;
+  --accent-2:#f29b1f;
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --line:#e2e7f2;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(22,32,58,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+
+/* 顶部条 */
+.topbar{background:var(--ink);color:#dce4f8;font-size:.82rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;flex-wrap:wrap}
+.topbar strong{color:var(--accent)}
+
+/* 导航 */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,246,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.06em;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo .dot{
+  width:1.55rem;height:1.55rem;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;color:var(--accent);font-size:.85rem;font-weight:800;
+}
+.navlinks{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+.navlinks a{
+  display:block;padding:.45rem .8rem;border-radius:999px;color:var(--ink-2);
+  font-weight:600;font-size:.94rem;transition:.22s;
+}
+.navlinks a:hover,.navlinks a.active{background:var(--brand);color:#fff;text-decoration:none}
+.burger{
+  display:none;width:2.6rem;height:2.4rem;border:1px solid var(--line);border-radius:10px;
+  background:#fff;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:4px;
+}
+.burger span{width:1.15rem;height:2px;background:var(--brand);border-radius:2px;transition:.22s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 480px at 82% -10%,rgba(47,91,208,.28),transparent 60%),
+    radial-gradient(800px 420px at 0% 110%,rgba(255,201,74,.22),transparent 60%),
+    linear-gradient(160deg,#132bytes 0%,#16203a 0%,#1b2f6b 55%,#203a86 100%);
+  color:#eaf0ff;
+  padding:clamp(2.6rem,6vw,5rem) 0 clamp(3rem,7vw,5.2rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:90px;
+  background:linear-gradient(to bottom,rgba(244,246,251,0),var(--bg));
+}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.eyebrow{
+  display:inline-block;padding:.28rem .8rem;border-radius:999px;
+  background:rgba(255,201,74,.16);border:1px solid rgba(255,201,74,.5);
+  color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.08em;
+}
+.hero h1{
+  font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.25;margin:.9rem 0 .9rem;letter-spacing:.01em;
+}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{color:#c9d6f7;font-size:clamp(.96rem,1.2vw,1.06rem);max-width:38em;margin:0 0 1.6rem}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.35rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.22s;font-family:inherit;
+}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#2a1c00;box-shadow:0 10px 24px rgba(242,155,31,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(242,155,31,.38);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35);color:#eaf0ff}
+.btn-ghost:hover{background:rgba(255,255,255,.18);text-decoration:none}
+.hero-card{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  border-radius:18px;padding:1.1rem;backdrop-filter:blur(8px);
+}
+.hero-card figure{margin:0;border-radius:12px;overflow:hidden}
+.hero-card figcaption{font-size:.82rem;color:#b8c6ec;padding:.6rem .2rem 0}
+
+/* 通用区块 */
+section{padding:clamp(2.6rem,6vw,4.4rem) 0}
+.sec-head{max-width:760px;margin-bottom:1.8rem}
+.sec-head h2{
+  font-size:clamp(1.35rem,2.5vw,1.85rem);margin:0 0 .6rem;line-height:1.3;color:var(--ink);
+  display:flex;align-items:center;gap:.6rem;
+}
+.sec-head h2::before{
+  content:"";width:6px;height:1.35em;border-radius:6px;
+  background:linear-gradient(180deg,var(--accent),var(--accent-2));
+}
+.sec-head p{margin:0;color:var(--ink-2);font-size:.98rem}
+.muted{color:var(--ink-2)}
+.alt{background:#fff}
+
+/* 数据卡 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.1rem;box-shadow:var(--shadow);
+}
+.stat b{display:block;font-size:1.65rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.85rem;color:var(--ink-2)}
+
+/* 网格卡片 */
+.grid{display:grid;gap:1.15rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 38px rgba(22,32,58,.14);border-color:#c7d4f0}
+.card .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e8eefb}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .thumb img{transform:scale(1.05)}
+.tag{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(255,255,255,.92);color:var(--brand);
+  font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;
+}
+.card-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.04rem;line-height:1.45}
+.card-body p{margin:0;font-size:.9rem;color:var(--ink-2);flex:1}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.8rem;color:#6b7796}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.35rem;background:#f1f5fd;border:1px solid var(--line);
+  color:var(--ink-2);border-radius:999px;padding:.3rem .7rem;cursor:pointer;font-size:.78rem;
+  font-family:inherit;transition:.2s;
+}
+.icon-btn:hover{background:#e6eefc;color:var(--brand)}
+.icon-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* 筛选条 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.3rem}
+.filter-bar input[type="search"]{
+  flex:1 1 240px;min-width:180px;padding:.62rem .9rem;border-radius:999px;border:1px solid var(--line);
+  font-family:inherit;font-size:.92rem;background:#fff;color:var(--ink);
+}
+.chip{
+  padding:.42rem .9rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty-note{display:none;padding:1rem;border:1px dashed var(--line);border-radius:12px;color:var(--ink-2);font-size:.9rem}
+
+/* FAQ */
+.faq{display:grid;gap:.75rem}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem 1rem;
+  box-shadow:0 4px 14px rgba(22,32,58,.05);
+}
+details[open]{border-color:#c7d4f0}
+summary{
+  cursor:pointer;padding:.85rem 0;font-weight:700;font-size:.98rem;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--brand-2);font-weight:700;transition:.2s}
+details[open] summary::after{content:"－"}
+details p{margin:0 0 .95rem;color:var(--ink-2);font-size:.92rem}
+
+/* 双栏说明 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.tick{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem}
+.tick li{display:flex;gap:.6rem;font-size:.94rem;color:var(--ink-2)}
+.tick li::before{content:"◆";color:var(--accent-2);font-size:.72rem;line-height:1.9}
+
+/* 榜单 */
+.board{
+  background:linear-gradient(155deg,#1b2f6b,#2f5bd0);color:#eaf0ff;border-radius:18px;
+  padding:clamp(1.4rem,3vw,2.2rem);display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;
+}
+.board h3{margin:0 0 .8rem;font-size:1.15rem;color:var(--accent)}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.rank li{
+  display:flex;justify-content:space-between;gap:1rem;padding:.55rem .8rem;border-radius:10px;
+  background:rgba(255,255,255,.08);font-size:.9rem;
+}
+.rank li b{color:var(--accent);margin-right:.5rem}
+
+/* 反馈条 */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,120%);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.88rem;z-index:200;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .35s;
+  max-width:88vw;text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* 回到顶部 */
+.totop{
+  position:fixed;right:1.1rem;bottom:1.3rem;width:3rem;height:3rem;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1rem;cursor:pointer;z-index:120;
+  box-shadow:0 10px 24px rgba(27,60,140,.35);opacity:0;pointer-events:none;transition:.28s;
+}
+.totop.show{opacity:1;pointer-events:auto;transform:translateY(-3px)}
+
+/* 页脚 */
+footer.site{
+  background:var(--ink);color:#c3cdea;padding:clamp(2rem,4vw,3rem) 0 1.4rem;
+}
+footer.site .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer.site h4{margin:0 0 .8rem;color:#fff;font-size:.98rem}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.86rem}
+footer.site a{color:#c3cdea}
+footer.site a:hover{color:var(--accent)}
+.copy{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  font-size:.8rem;color:#93a2c9;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr;gap:1.8rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .board{grid-template-columns:1fr}
+  footer.site .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:flex}
+  .navlinks{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;padding:.6rem 1rem 1rem;gap:.2rem;display:none;
+    box-shadow:0 14px 26px rgba(22,32,58,.12);
+  }
+  .navlinks.open{display:flex}
+  .navlinks a{padding:.7rem .9rem;border-radius:10px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  footer.site .fgrid{grid-template-columns:1fr}
+  .hero{padding-top:2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>每日大赛 · 今日大赛 · 寸止挑战 · 每个比赛日 20:00 更新赛题</span>
+    <span><strong>今日</strong> 2026年12月24日 · 第 358 个比赛日</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="每日大赛首页">
+      <span class="dot">寸</span>每日大赛
+    </a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navlinks">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#about" class="active">关于赛事</a></li>
+      <li><a href="#today">今日大赛</a></li>
+      <li><a href="#cunzhi">寸止训练</a></li>
+      <li><a href="#board">赛况榜单</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#join">报名通道</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="main-title">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">DAILY ARENA · 2026 冬季赛段</span>
+        <h1 id="main-title">每日大赛今日大赛，<em>寸止</em>挑战者的每日竞技场</h1>
+        <p class="lead">
+          每日大赛是一场以「寸止」为核心的自我控制类挑战赛事。每个比赛日发布一道今日大赛赛题，
+          参赛者在限定时间与规则内完成寸止挑战，记录成绩、交流方法、复盘节奏。
+          这里提供赛题说明、训练方法与赛况榜单，让每一次每日大赛都有据可依、有迹可循。
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#today">查看今日大赛赛题 →</a>
+          <a class="btn btn-ghost" href="#cunzhi">了解寸止训练方法</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=60"
+               alt="每日大赛寸止挑战赛场上参赛者专注记录训练数据的场景"
+               width="900" height="600" loading="lazy">
+          <figcaption>每日大赛 · 寸止挑战现场记录，2026 冬季赛段第三轮</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据概览 -->
+  <section aria-label="赛事数据概览" style="padding-top:0">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>358</b><span>已完成的比赛日</span></div>
+        <div class="stat"><b>12,480</b><span>累计参赛人次</span></div>
+        <div class="stat"><b>96.4%</b><span>今日大赛完赛率</span></div>
+        <div class="stat"><b>20:00</b><span>每日赛题发布时间</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section id="about" class="alt" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="about-title">一场关于节奏与自控的每日大赛</h2>
+        <p>每日大赛不是比谁更快，而是比谁更稳。寸止的意义在于精准感知边界，并在边界前主动收手。</p>
+      </div>
+      <div class="split">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=60"
+               alt="寸止挑战者在训练垫上调整呼吸节奏，参与每日大赛的日常练习"
+               width="900" height="640" loading="lazy">
+        </figure>
+        <div>
+          <h3>从一道赛题开始，建立稳定的寸止能力</h3>
+          <p class="muted">
+            每日大赛的赛题设计强调「可重复、可比较、可复盘」。今日大赛的题目会在每日 20:00 准时开放，
+            参赛者需在 24 小时内提交成绩与简要记录。寸止训练并不追求一次性的极限，而是通过每天一次的
+            小目标，把注意力、呼吸与动作的配合练成本能。
+          </p>
+          <ul class="tick">
+            <li>赛题公开：今日大赛题目与判定标准同步公示，避免理解偏差。</li>
+            <li>成绩可查：每日大赛榜单在次日 09:00 刷新，个人记录可追溯。</li>
+            <li>方法共享：寸止训练中的节奏技巧与复盘模板对所有参赛者开放。</li>
+            <li>安全优先：连续挑战建议间隔休息，出现不适应当立即停止。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 今日大赛 -->
+  <section id="today" aria-labelledby="today-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="today-title">今日大赛赛题与近期赛程</h2>
+        <p>按关键词筛选近期每日大赛赛题，支持搜索赛题名称、规则要点与训练目标。</p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="searchInput" placeholder="搜索赛题，例如：呼吸、节奏、延时……" aria-label="搜索每日大赛赛题">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="节奏">节奏</button>
+        <button class="chip" data-filter="呼吸">呼吸</button>
+        <button class="chip" data-filter="耐力">耐力</button>
+        <button class="chip" data-filter="复盘">复盘</button>
+      </div>
+
+      <div class="grid grid-3" id="eventGrid">
+        <article class="card" data-tags="节奏 复盘">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=60"
+                 alt="今日大赛寸止挑战中运动员以固定节奏完成分段时间控制的画面" width="800" height="450" loading="lazy">
+            <span class="tag">今日大赛 · 12/24</span>
+          </div>
+          <div class="card-body">
+            <h3>第十七轮：三段式寸止节奏题</h3>
+            <p>将挑战拆为三段，每段结束时执行一次寸止停留。重点考察节奏切换的稳定性，允许中途记录一次复盘要点。</p>
+            <div class="card-meta">
+              <span>难度 ★★★☆</span>
+              <button class="icon-btn like-btn" aria-pressed="false">♥ <span class="num">128</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="呼吸 耐力">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=60"
+                 alt="每日大赛参赛者在寸止训练中进行呼吸控制的近景照片" width="800" height="450" loading="lazy">
+            <span class="tag">呼吸专题</span>
+          </div>
+          <div class="card-body">
+            <h3>呼吸锚点：四拍吸、六拍止</h3>
+            <p>以呼吸作为寸止的天然刻度，练习在节奏边缘保持注意力。适合刚加入每日大赛的参赛者作为入门题。</p>
+            <div class="card-meta">
+              <span>难度 ★★☆☆</span>
+              <button class="icon-btn like-btn" aria-pressed="false">♥ <span class="num">96</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="耐力 复盘">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=60"
+                 alt="寸止挑战者在每日大赛长时耐力项目中保持稳定姿态的画面" width="800" height="450" loading="lazy">
+            <span class="tag">耐力长题</span>
+          </div>
+          <div class="card-body">
+            <h3>长时寸止：三十分钟稳定阈值</h3>
+            <p>今日大赛的耐力型题目，要求在较长时间内维持同一档节奏，并在任意时刻可主动寸止。成绩以稳定度计分。</p>
+            <div class="card-meta">
+              <span>难度 ★★★★</span>
+              <button class="icon-btn like-btn" aria-pressed="false">♥ <span class="num">214</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="节奏">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=60"
+                 alt="每日大赛寸止挑战者在跑道边记录分段节奏的训练照片" width="800" height="450" loading="lazy">
+            <span class="tag">节奏控制</span>
+          </div>
+          <div class="card-body">
+            <h3>变速寸止：快慢交替五组</h3>
+            <p>在节拍器辅助下完成快慢交替，每组结束前的最后一拍必须精准寸止。该题型对反应与自控同时提出要求。</p>
+            <div class="card-meta">
+              <span>难度 ★★★☆</span>
+              <button class="icon-btn like-btn" aria-pressed="false">♥ <span class="num">157</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="呼吸 复盘">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=800&q=60"
+                 alt="寸止训练结束时参赛者进行复盘与记录的场景" width="800" height="450" loading="lazy">
+            <span class="tag">复盘型</span>
+          </div>
+          <div class="card-body">
+            <h3>赛后复盘：一次寸止的三个变量</h3>
+            <p>提交成绩同时填写呼吸时长、注意力漂移次数与收手时机三项记录，由每日大赛评审给出改进建议。</p>
+            <div class="card-meta">
+              <span>难度 ★★☆☆</span>
+              <button class="icon-btn like-btn" aria-pressed="false">♥ <span class="num">83</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="耐力 节奏">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=800&q=60"
+                 alt="今日大赛耐力型寸止题目中参赛者专注完成的画面" width="800" height="450" loading="lazy">
+            <span class="tag">复合题</span>
+          </div>
+          <div class="card-body">
+            <h3>复合寸止：节奏 × 耐力的双重考验</h3>
+            <p>连续完成三段耐力区间，每段末尾插入一次节奏变化，今日大赛的高阶题，建议有两次以上完赛记录者尝试。</p>
+            <div class="card-meta">
+              <span>难度 ★★★★☆</span>
+              <button class="icon-btn like-btn" aria-pressed="false">♥ <span class="num">241</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有找到匹配的每日大赛赛题，请更换关键词或切换分类重新筛选。</p>
+    </div>
+  </section>
+
+  <!-- 寸止训练 -->
+  <section id="cunzhi" class="alt" aria-labelledby="cz-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="cz-title">寸止训练方法：从感知到控制的四步</h2>
+        <p>寸止不是硬撑，而是提前识别临界信号。以下方法适用于绝大多数每日大赛赛题。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card" style="padding:1.3rem 1.4rem">
+          <h3 style="margin:0 0 .5rem;color:var(--brand)">第一步 · 建立基线</h3>
+          <p class="muted" style="font-size:.94rem">
+            连续七天只做一件事：记录自己在无压力状态下的自然节奏。每日大赛的赛题难度跨度较大，
+            先知道自己的基线，才能判断今日大赛的题目是否超出合理范围。
+          </p>
+        </article>
+        <article class="card" style="padding:1.3rem 1.4rem">
+          <h3 style="margin:0 0 .5rem;color:var(--brand)">第二步 · 识别信号</h3>
+          <p class="muted" style="font-size:.94rem">
+            疲劳、心跳加速与注意力发散往往先于失控出现。把它们写在复盘表上，久而久之你会形成自己的
+            寸止预警清单，这比盲目延长时长更有价值。
+          </p>
+        </article>
+        <article class="card" style="padding:1.3rem 1.4rem">
+          <h3 style="margin:0 0 .5rem;color:var(--brand)">第三步 · 主动收手</h3>
+          <p class="muted" style="font-size:.94rem">
+            寸止的核心动作是提前结束。今日大赛的评分体系中，主动收手的记录与完成时长同等重要，
+            因为稳定的收手能力意味着可持续的训练节奏。
+          </p>
+        </article>
+        <article class="card" style="padding:1.3rem 1.4rem">
+          <h3 style="margin:0 0 .5rem;color:var(--brand)">第四步 · 复盘迭代</h3>
+          <p class="muted" style="font-size:.94rem">
+            每次每日大赛结束后花五分钟记录三项变量，一周后再回看，你会发现自己的寸止阈值在缓慢抬升，
+            而抖动与失误次数在同步下降。
+          </p>
+        </article>
+      </div>
+      <p class="muted" style="margin-top:1.4rem;font-size:.9rem">
+        提示：提升是一个渐进过程。训练期间注意休息，出现身体不适请立即停止并关注自身状态；赛题分数永远排在安全之后。
+      </p>
+    </div>
+  </section>
+
+  <!-- 榜单 -->
+  <section id="board" aria-labelledby="board-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="board-title">每日大赛赛况榜单</h2>
+        <p>榜单每日刷新，综合完赛时长、主动寸止次数与复盘完整度计算，让今日大赛的成绩更具可比性。</p>
+      </div>
+      <div class="board">
+        <div>
+          <h3>今日大赛 · 完赛时长榜</h3>
+          <ol class="rank">
+            <li><span><b>01</b>陈默 · 节奏流</span><span>48 分 12 秒</span></li>
+            <li><span><b>02</b>林立夏</span><span>45 分 36 秒</span></li>
+            <li><span><b>03</b>苏晚舟</span><span>43 分 08 秒</span></li>
+            <li><span><b>04</b>周予安</span><span>41 分 50 秒</span></li>
+            <li><span><b>05</b>许知遥</span><span>40 分 22 秒</span></li>
+          </ol>
+        </div>
+        <div>
+          <h3>每日大赛 · 稳定度榜</h3>
+          <ol class="rank">
+            <li><span><b>01</b>何砚之</span><span>偏差 0.8%</span></li>
+            <li><span><b>02</b>程亦然</span><span>偏差 1.1%</span></li>
+            <li><span><b>03</b>沈听澜</span><span>偏差 1.4%</span></li>
+            <li><span><b>04</b>陆清辞</span><span>偏差 1.9%</span></li>
+            <li><span><b>05</b>顾长明</span><span>偏差 2.3%</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 动态 -->
+  <section class="alt" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="news-title">每日大赛近期动态与赛事解析</h2>
+        <p>围绕今日大赛的赛题变化、裁判说明与参赛者反馈做的简要整理。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card" style="padding:1.2rem 1.3rem">
+          <h3 style="margin:0 0 .5rem;font-size:1rem">冬季赛段难度曲线即将收尾</h3>
+          <p class="muted" style="font-size:.9rem;margin:0 0 .8rem">
+            12 月最后一周的每日大赛将逐步降低基础题比例，重点转向复盘型题目，为 2027 春季赛段做准备。
+          </p>
+          <span class="card-meta">12 月 22 日 · 赛事公告</span>
+        </article>
+        <article class="card" style="padding:1.2rem 1.3rem">
+          <h3 style="margin:0 0 .5rem;font-size:1rem">寸止判定标准小幅修订</h3>
+          <p class="muted" style="font-size:.9rem;margin:0 0 .8rem">
+            今日大赛对「主动收手」的判定加入了收手前后两秒窗口，避免因计时误差产生的争议记录。
+          </p>
+          <span class="card-meta">12 月 20 日 · 规则说明</span>
+        </article>
+        <article class="card" style="padding:1.2rem 1.3rem">
+          <h3 style="margin:0 0 .5rem;font-size:1rem">高完赛率背后的训练习惯</h3>
+          <p class="muted" style="font-size:.9rem;margin:0 0 .8rem">
+            统计显示，坚持每日大赛比隔日参赛的选手，其月度稳定度提升幅度高出约三成。
+          </p>
+          <span class="card-meta">12 月 18 日 · 数据观察</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faq-title">参赛常见问题</h2>
+        <p>关于每日大赛与今日大赛报名、判定的高频疑问，点击即可展开。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>没有经验可以参加每日大赛吗？</summary>
+          <p>可以。今日大赛每题都会标注难度星级，入门题以感知与记录为主，不要求时长。首次参赛建议从二星及以下的赛题开始，先熟悉流程与复盘模板。</p>
+        </details>
+        <details>
+          <summary>寸止挑战的判定标准是什么？</summary>
+          <p>以是否在临界信号出现前主动停止为主要依据，同时参考成绩记录中的收手时机、呼吸变化与复盘完整度。2026 年冬季赛段起增加了两秒判定窗口。</p>
+        </details>
+        <details>
+          <summary>今日大赛的赛题几点发布、几点截止？</summary>
+          <p>赛题在每个比赛日的 20:00 发布，成绩提交窗口持续 24 小时。次日 09:00 刷新榜单，逾期提交将计入下一比赛日统计。</p>
+        </details>
+        <details>
+          <summary>错过某一天的每日大赛怎么办？</summary>
+          <p>历史赛题在赛程归档中保留，可用于自行练习，但不计入当日榜单。赛后补练同样建议完成复盘记录，以便与正式成绩对照。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 报名 -->
+  <section id="join" class="alt" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="join-title">加入下一场每日大赛</h2>
+        <p>填写你的参赛名即可获得今日大赛赛题提醒，报名信息仅用于赛事通知。</p>
+      </div>
+      <form id="joinForm" class="filter-bar" style="align-items:stretch">
+        <label for="nickname" style="position:absolute;left:-9999px">参赛名</label>
+        <input type="text" id="nickname" placeholder="输入你的参赛名，例如：陈默" style="flex:1 1 260px;padding:.62rem .9rem;border-radius:999px;border:1px solid var(--line);font-family:inherit" required>
+        <button class="btn btn-primary" type="submit">报名今日大赛</button>
+        <button class="btn btn-ghost" type="button" id="shareBtn" style="border-color:var(--line);color:var(--ink-2)">复制本页链接</button>
+      </form>
+      <p class="muted" id="joinMsg" style="font-size:.9rem;margin-top:1rem" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h4>每日大赛</h4>
+        <p style="font-size:.86rem;margin:0;color:#a8b6da">
+          每日大赛以今日大赛赛题与寸止挑战为核心，为参赛者提供清晰的规则、可查的记录与统一的复盘方式。
+        </p>
+      </div>
+      <div>
+        <h4>赛事导航</h4>
+        <ul>
+          <li><a href="#about">关于每日大赛</a></li>
+          <li><a href="#today">今日大赛赛题</a></li>
+          <li><a href="#cunzhi">寸止训练方法</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参赛支持</h4>
+        <ul>
+          <li><a href="#board">赛况榜单</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">报名通道</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>更新时间</h4>
+        <ul>
+          <li>赛题发布：每日 20:00</li>
+          <li>榜单刷新：次日 09:00</li>
+          <li>当前赛段：2026 冬季</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 每日大赛 · 今日大赛 · 寸止挑战赛官方站点</span>
+      <span>理性参赛，关注身体状态；安全永远优先于成绩。</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="totop" id="toTop" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger=document.getElementById('burger');
+  var navlinks=document.getElementById('navlinks');
+  burger.addEventListener('click',function(){
+    var open=navlinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  navlinks.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      navlinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      Array.prototype.forEach.call(navlinks.querySelectorAll('a'),function(a){a.classList.remove('active');});
+      e.target.classList.add('active');
+    }
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 搜索 + 分类筛选 */
+  var searchInput=document.getElementById('searchInput');
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#eventGrid .card');
+  var emptyNote=document.getElementById('emptyNote');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    Array.prototype.forEach.call(cards,function(card){
+      var tags=card.getAttribute('data-tags')||'';
+      var text=(card.textContent+' '+tags).toLowerCase();
+      var matchFilter=(currentFilter==='all')||tags.indexOf(currentFilter)>-1;
+      var matchQuery=(!q)||text.indexOf(q)>-1;
+      var show=matchFilter&&matchQuery;
+      card.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    emptyNote.style.display=visible?'none':'block';
+  }
+  searchInput.addEventListener('input',applyFilter);
+  Array.prototype.forEach.call(chips,function(chip){
+    chip.addEventListener('click',function(){
+      Array.prototype.forEach.call(chips,function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentFilter=chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  /* 点赞 */
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('.like-btn');
+    if(!btn)return;
+    var numEl=btn.querySelector('.num');
+    var num=parseInt(numEl.textContent,10)||0;
+    var pressed=btn.getAttribute('aria-pressed')==='true';
+    if(pressed){
+      btn.setAttribute('aria-pressed','false');
+      numEl.textContent=String(num-1);
+      showToast('已取消点赞该赛题');
+    }else{
+      btn.setAttribute('aria-pressed','true');
+      numEl.textContent=String(num+1);
+      showToast('已点赞，感谢你为今日大赛赛题投票');
+    }
+  });
+
+  /* 复制链接 */
+  var shareBtn=document.getElementById('shareBtn');
+  shareBtn.addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，快去分享今日大赛');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 报名 */
+  var joinForm=document.getElementById('joinForm');
+  var joinMsg=document.getElementById('joinMsg');
+  joinForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('nickname').value.trim();
+    if(!name){
+      joinMsg.textContent='请先填写参赛名。';
+      return;
+    }
+    joinMsg.textContent='报名成功：「'+name+'」已加入今日大赛提醒名单，赛题发布后将第一时间通知。';
+    showToast('报名成功，欢迎参加每日大赛');
+    joinForm.reset();
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "每日大赛",
+      "alternateName": "每日大赛今日大赛寸止挑战赛",
+      "description": "每日大赛以今日大赛赛题与寸止挑战为核心的自我控制类挑战赛事官方站点。",
+      "url": "https://example.com/meiri-dasai",
+      "foundingDate": "2025-12-01"
+    },
+    {
+      "@type": "WebSite",
+      "name": "每日大赛_今日大赛_寸止挑战赛",
+      "url": "https://example.com/meiri-dasai",
+      "inLanguage": "zh-CN",
+      "description": "每日大赛今日大赛赛题与寸止训练方法，赛况榜单每日刷新。",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://example.com/meiri-dasai?s={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "没有经验可以参加每日大赛吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。今日大赛每题都会标注难度星级，入门题以感知与记录为主，首次参赛建议从二星及以下赛题开始。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "寸止挑战的判定标准是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "以是否在临界信号出现前主动停止为主要依据，同时参考收手时机、呼吸变化与复盘完整度。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "今日大赛的赛题几点发布？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "赛题在每日 20:00 发布，成绩提交窗口持续 24 小时，次日 09:00 刷新榜单。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
